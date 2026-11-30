@@ -172,6 +172,16 @@
 }
 
 /*
+ * Base UI hides the native scrollbar and draws its own over the viewport, so it takes no room and covers the end of the
+ * text (Windows display scaling makes this common). Reserve its 10px lane, only while the content actually overflows.
+ */
+@layer components {
+	[data-slot="scroll-area-viewport"][data-has-overflow-y] {
+		padding-right: 0.75rem;
+	}
+}
+
+/*
  * The guided tour's popover (driver.js) looks like the app's popovers, which have no arrow. Its classes come from
  * `use-guided-tour.ts`; this only covers what driver.js sets on elements those classes can't reach.
  */
